@@ -1,0 +1,28 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+.navbar{
+    display: flex;
+    background-color: brown;
+
+}
+
+.nav{
+    gap: 20px;
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px;
+}
+
+.nav a{
+    
+    font-size: 20px;
+    
+}
+
+.nav a:hover{
+    color: orange;
+}
