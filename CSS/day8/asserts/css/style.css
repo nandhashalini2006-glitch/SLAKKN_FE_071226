@@ -1,0 +1,28 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: chocolate;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 10px;
+    border: 30px;
+    padding: 20px;
+   
+
+}
+
+.box{
+    background-color: white;
+    color: black;
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+    margin: 50px auto;
+    border-radius: 10px;
+}
+
