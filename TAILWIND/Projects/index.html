@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandhagopal S | Python &amp; Web Developer Portfolio</title>
+  <meta name="description" content="Personal portfolio of Nandhagopal S, a recent BCA graduate from Kanchipuram skilled in Python, HTML, CSS, Bootstrap, and Tailwind CSS." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#060913',
+            surface: '#0d1324',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Custom Animations & Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-midnight text-slate-200 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Ambient Animated Background Layer -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-grid">
+    <div class="orb-1 absolute -top-24 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-sky-500/20 blur-[110px]"></div>
+    <div class="orb-2 absolute top-1/3 -right-28 w-80 h-80 sm:w-[30rem] sm:h-[30rem] rounded-full bg-indigo-600/20 blur-[120px]"></div>
+    <div class="orb-3 absolute -bottom-24 left-1/4 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-purple-600/15 blur-[110px]"></div>
+  </div>
+
+  <!-- Pure CSS Mobile Menu Toggle -->
+  <div class="sticky top-0 z-50 border-b border-slate-800/70 bg-midnight/80 backdrop-blur-xl">
+    <input type="checkbox" id="mobile-menu-toggle" class="hidden" aria-label="Toggle navigation menu" />
+
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#home" class="group flex items-center gap-2.5 text-white font-extrabold text-lg sm:text-xl tracking-tight">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-purple-500 flex items-center justify-center text-sm font-black shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+          NS
+        </span>
+        <span>Nandhagopal<span class="text-sky-400">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-300">
+        <a href="#home" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Home</a>
+        <a href="#about" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">About</a>
+        <a href="#skills" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Skills</a>
+        <a href="#projects" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Projects</a>
+        <a href="#certifications" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Certifications</a>
+        <a href="#education" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Education</a>
+        <a href="#contact" class="px-3 py-2 rounded-lg hover:text-white hover:bg-slate-800/60 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="resume.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 hover:shadow-sky-400/40 hover:-translate-y-0.5 transition-all btn-shine">
+          <i class="bi bi-file-earmark-person"></i>
+          <span>Resume</span>
+        </a>
+
+        <label for="mobile-menu-toggle" class="md:hidden cursor-pointer w-10 h-10 rounded-xl border border-slate-700/80 bg-slate-900/70 flex items-center justify-center text-slate-200 hover:text-white hover:border-sky-400/60 transition-colors" aria-label="Open menu">
+          <i class="bi bi-list text-xl icon-open"></i>
+          <i class="bi bi-x-lg text-lg hidden icon-close"></i>
+        </label>
+      </div>
+    </header>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-nav-panel md:hidden border-t border-slate-800/70 bg-surface/95 backdrop-blur-xl px-4">
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-1 text-sm font-medium">
+        <a href="#home" class="px-4 py-2.5 rounded-lg text-slate-200 hover:bg-sky-500/15 hover:text-sky-300 transition-colors flex items-center gap-2.5">
+          <i class="bi bi-house text-sky-400"></i> Home
+        </a>
+        <a href="#about" class="px-4 py-2.5 rounded-lg text-slate-200 hover:bg-sky-500/15 hover:text-sky-300 transition-colors flex items-center gap-2.5">
+          <i class="bi bi-person text-sky-400"></i> About
+        </a>
+        <a href="#skills" class="px-4 py-2.5 rounded-lg text-slate-200 hover:bg-sky-500/15 hover:text-sky-300 transition-colors flex items-center gap-2.5">
+          <i class="bi bi-code-slash text-sky-400"></i> Skills
+        </a>
+        <a href="#projects" class="px-4 py-2.5 rounded-lg text-slate-200 hover:bg-sky-500/15 hover:text-sky-300 transition-colors flex items-center gap-2.5">
+          <i class="bi bi-kanban text-sky-400"></i> Projects
+        </a>
+        <a href="#certifications" class="px-4 py-2.5 rounded-lg text-slate-200 hover:bg-sky-500/15 hover:text-sky-300 transition-colors flex items-center gap-2.5">
+          <i class="bi bi-award text-sky-400"></i> Certifications
+        </a>
+        <a href="#education" class="px-4 py-2.5 rounded-lg text-slate-200 hover:bg-sky-500/15 hover:text-sky-300 transition-colors flex items-center gap-2.5">
+          <i class="bi bi-mortarboard text-sky-400"></i> Education
+        </a>
+        <a href="#contact" class="px-4 py-2.5 rounded-lg text-slate-200 hover:bg-sky-500/15 hover:text-sky-300 transition-colors flex items-center gap-2.5">
+          <i class="bi bi-envelope text-sky-400"></i> Contact
+        </a>
+        <a href="resume.html" class="mt-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold text-center flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20">
+          <i class="bi bi-file-earmark-person"></i> View Full Resume
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section id="home" class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Intro Copy -->
+          <div class="lg:col-span-7 text-center lg:text-left order-2 lg:order-1">
+            <div class="animate-hero-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              Open to Entry-Level Opportunities · BCA 2026
+            </div>
+
+            <h1 class="animate-hero-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+              Hi, I'm <br class="sm:hidden" />
+              <span class="text-gradient">NANDHAGOPAL S</span>
+            </h1>
+
+            <div class="animate-hero-2 mt-4 flex justify-center lg:justify-start">
+              <p class="text-lg sm:text-2xl font-semibold text-sky-300 inline-block max-w-full">
+                <span class="typewriter">Python &amp; Web Developer</span>
+              </p>
+            </div>
+
+            <p class="animate-hero-3 mt-5 text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Recent BCA graduate with strong foundations in <span class="text-white font-semibold">Python</span>,
+              <span class="text-white font-semibold">HTML</span>, <span class="text-white font-semibold">CSS</span>,
+              <span class="text-white font-semibold">Bootstrap</span>, and <span class="text-white font-semibold">Tailwind CSS</span>.
+              Passionate about building clean, responsive web applications and growing with a forward-thinking team.
+            </p>
+
+            <!-- Hero Buttons -->
+            <div class="animate-hero-4 mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+              <a href="#projects" class="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold shadow-lg shadow-sky-500/25 hover:shadow-sky-400/40 hover:-translate-y-0.5 transition-all">
+                <i class="bi bi-rocket-takeoff"></i>
+                <span>Explore Project</span>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-700 bg-slate-900/70 text-white font-semibold hover:border-sky-400/70 hover:bg-slate-800/80 hover:-translate-y-0.5 transition-all">
+                <i class="bi bi-chat-dots"></i>
+                <span>Hire Me</span>
+              </a>
+              <a href="resume.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-200 font-semibold hover:bg-indigo-500/20 hover:-translate-y-0.5 transition-all">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Resume</span>
+              </a>
+            </div>
+
+            <!-- Quick Contact Strip -->
+            <div class="animate-hero-4 mt-8 pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2.5 text-sm text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <i class="bi bi-geo-alt-fill text-sky-400"></i> Kanchipuram
+              </span>
+              <a href="tel:7010725378" class="inline-flex items-center gap-1.5 hover:text-sky-300 transition-colors">
+                <i class="bi bi-telephone-fill text-sky-400"></i> 7010725378
+              </a>
+              <a href="mailto:nandhashalini2006@gmail.com" class="inline-flex items-center gap-1.5 hover:text-sky-300 transition-colors">
+                <i class="bi bi-envelope-fill text-sky-400"></i> nandhashalini2006@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Animated Portrait Frame -->
+          <div class="lg:col-span-5 flex justify-center order-1 lg:order-2 animate-hero-photo">
+            <div class="relative">
+              <!-- Outer Glow Halo -->
+              <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-sky-500/30 via-indigo-500/25 to-purple-500/30 blur-2xl"></div>
+
+              <!-- Rotating Conic Ring -->
+              <div class="relative p-1.5 rounded-full profile-ring shadow-2xl shadow-indigo-500/30">
+                <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-full overflow-hidden bg-slate-900 ring-4 ring-midnight">
+                  <img
+                    src="assets/profile.jpg"
+                    alt="Portrait photo of Nandhagopal S"
+                    class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+              </div>
+
+              <!-- Floating Tech Badges -->
+              <div class="float-badge-1 hidden sm:flex items-center gap-1.5 absolute -left-8 top-10 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-400/30 backdrop-blur-md shadow-xl text-xs font-semibold text-white">
+                <i class="bi bi-filetype-py text-sky-400 text-sm"></i> Python
+              </div>
+              <div class="float-badge-2 hidden sm:flex items-center gap-1.5 absolute -right-7 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-indigo-400/30 backdrop-blur-md shadow-xl text-xs font-semibold text-white">
+                <i class="bi bi-wind text-cyan-400 text-sm"></i> Tailwind
+              </div>
+              <div class="float-badge-3 hidden sm:flex items-center gap-1.5 absolute left-1/2 -translate-x-1/2 -bottom-4 px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-purple-400/30 backdrop-blur-md shadow-xl text-xs font-semibold text-white whitespace-nowrap">
+                <i class="bi bi-patch-check-fill text-emerald-400 text-sm"></i> BCA · Madras University
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Tech Stack Marquee -->
+    <div class="border-y border-slate-800/80 bg-surface/50 py-4 overflow-hidden marquee-wrapper">
+      <div class="marquee-track flex items-center gap-8 text-sm font-semibold tracking-wide text-slate-300/90">
+        <span class="flex items-center gap-2"><i class="bi bi-filetype-py text-sky-400 text-base"></i> PYTHON</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-filetype-html text-orange-400 text-base"></i> HTML5</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-filetype-css text-blue-400 text-base"></i> CSS3</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-wind text-cyan-400 text-base"></i> TAILWIND CSS</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-bootstrap-fill text-violet-400 text-base"></i> BOOTSTRAP</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-phone text-emerald-400 text-base"></i> KOTLIN BASICS</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-lightbulb text-amber-400 text-base"></i> PROBLEM SOLVING</span>
+        <span class="text-slate-600">•</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="flex items-center gap-2"><i class="bi bi-filetype-py text-sky-400 text-base"></i> PYTHON</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-filetype-html text-orange-400 text-base"></i> HTML5</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-filetype-css text-blue-400 text-base"></i> CSS3</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-wind text-cyan-400 text-base"></i> TAILWIND CSS</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-bootstrap-fill text-violet-400 text-base"></i> BOOTSTRAP</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-phone text-emerald-400 text-base"></i> KOTLIN BASICS</span>
+        <span class="text-slate-600">•</span>
+        <span class="flex items-center gap-2"><i class="bi bi-lightbulb text-amber-400 text-base"></i> PROBLEM SOLVING</span>
+        <span class="text-slate-600">•</span>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         ABOUT & CAREER OBJECTIVE SECTION
+         ========================================== -->
+    <section id="about" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 mb-3">
+            <i class="bi bi-person-badge"></i> About Me
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Career Objective &amp; Overview</h2>
+        </div>
+
+        <!-- Objective Card -->
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-10 mb-8">
+          <div class="flex flex-col md:flex-row gap-6 items-start md:items-center">
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 text-2xl">
+              <i class="bi bi-compass"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-2">Driven by Continuous Learning</h3>
+              <p class="text-slate-300 leading-relaxed text-base sm:text-lg">
+                As a recent BCA graduate with skills in <strong class="text-white">Python</strong> and <strong class="text-white">software development</strong>,
+                and a mindset built around continuous learning, I am eager to learn new technologies and begin a rewarding career in a growth-oriented organization
+                where I can contribute through clean web interfaces, logical problem-solving, and strong teamwork.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Highlight Stats Grid -->
+        <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <p class="text-3xl sm:text-4xl font-extrabold text-gradient">72%</p>
+            <p class="mt-1.5 text-sm font-medium text-slate-400">BCA CGPA / Percentage</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <p class="text-3xl sm:text-4xl font-extrabold text-gradient">3</p>
+            <p class="mt-1.5 text-sm font-medium text-slate-400">Verified Certifications</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <p class="text-3xl sm:text-4xl font-extrabold text-gradient">2026</p>
+            <p class="mt-1.5 text-sm font-medium text-slate-400">Graduating Year</p>
+          </div>
+          <div class="glass-card rounded-2xl p-6 text-center">
+            <p class="text-3xl sm:text-4xl font-extrabold text-gradient">24/7</p>
+            <p class="mt-1.5 text-sm font-medium text-slate-400">Booking System Built</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TECHNICAL SKILLS SECTION
+         ========================================== -->
+    <section id="skills" class="py-20 sm:py-24 bg-surface/35 border-y border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 mb-3">
+            <i class="bi bi-layers"></i> Technical Arsenal
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Skills &amp; Technologies</h2>
+          <p class="mt-3 text-slate-400">A growing toolkit spanning programming fundamentals, modern responsive web design, and analytical problem-solving.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Programming -->
+          <div class="reveal glass-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl">
+                <i class="bi bi-terminal"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Programming</h3>
+                <p class="text-xs text-slate-400">Core languages &amp; mobile basics</p>
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-2">
+                  <span class="text-slate-200 flex items-center gap-2"><i class="bi bi-filetype-py text-sky-400"></i> Python</span>
+                  <span class="text-sky-300">Certified</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full skill-bar-fill" style="--target-width: 82%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-2">
+                  <span class="text-slate-200 flex items-center gap-2"><i class="bi bi-phone text-emerald-400"></i> Kotlin (Mobile Dev)</span>
+                  <span class="text-indigo-300">Certified</span>
+                </div>
+                <div class="h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full skill-bar-fill" style="--target-width: 65%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Web Technologies -->
+          <div class="reveal glass-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 text-xl">
+                <i class="bi bi-window-sidebar"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Web Technologies</h3>
+                <p class="text-xs text-slate-400">Responsive UI &amp; styling frameworks</p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span class="text-slate-200">HTML5</span>
+                  <span class="text-sky-300">90%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full skill-bar-fill" style="--target-width: 90%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span class="text-slate-200">CSS3</span>
+                  <span class="text-sky-300">85%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full skill-bar-fill" style="--target-width: 85%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span class="text-slate-200">Tailwind CSS</span>
+                  <span class="text-sky-300">82%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full skill-bar-fill" style="--target-width: 82%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span class="text-slate-200">Bootstrap</span>
+                  <span class="text-sky-300">78%</span>
+                </div>
+                <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full rounded-full skill-bar-fill" style="--target-width: 78%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Soft Skills -->
+          <div class="reveal glass-card rounded-3xl p-6 sm:p-7 md:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 text-xl">
+                <i class="bi bi-people"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white">Core Strengths</h3>
+                <p class="text-xs text-slate-400">How I work &amp; collaborate</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 hover:border-sky-400/50 transition-colors">
+                <i class="bi bi-cpu text-sky-400"></i> Logical Thinking
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 hover:border-indigo-400/50 transition-colors">
+                <i class="bi bi-puzzle text-indigo-400"></i> Problem-Solving
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 hover:border-purple-400/50 transition-colors">
+                <i class="bi bi-hand-thumbs-up text-purple-400"></i> Good Teamwork
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 hover:border-emerald-400/50 transition-colors">
+                <i class="bi bi-arrow-repeat text-emerald-400"></i> Continuous Learning
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800/80 border border-slate-700/80 text-sm text-slate-200 hover:border-cyan-400/50 transition-colors">
+                <i class="bi bi-phone-flip text-cyan-400"></i> Mobile-First Design
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ACADEMIC PROJECTS SECTION
+         ========================================== -->
+    <section id="projects" class="py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 mb-3">
+            <i class="bi bi-folder2-open"></i> Featured Work
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Academic Project</h2>
+          <p class="mt-3 text-slate-400">Solving real-world workflows through clean, user-friendly web applications.</p>
+        </div>
+
+        <!-- Featured Project Card -->
+        <article class="reveal glass-card rounded-3xl overflow-hidden">
+          <div class="grid lg:grid-cols-12 items-stretch">
+
+            <!-- Left Visual Mockup: Animated Theater Seat Selector UI -->
+            <div class="lg:col-span-5 p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-indigo-950/70 to-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/30 px-2.5 py-1 rounded-full">
+                  <i class="bi bi-ticket-perforated"></i> Live UI Preview
+                </span>
+                <span class="text-xs text-slate-400">24/7 Booking</span>
+              </div>
+
+              <!-- Screen Curve -->
+              <div class="w-4/5 mx-auto h-2 rounded-t-full bg-gradient-to-r from-transparent via-sky-400 to-transparent opacity-80 mb-1"></div>
+              <p class="text-[10px] tracking-[0.25em] uppercase text-center text-sky-300/80 mb-5">Cinema Screen</p>
+
+              <!-- Stylized Seat Grid -->
+              <div class="space-y-2.5 max-w-[260px] mx-auto w-full">
+                <!-- Row A -->
+                <div class="flex items-center justify-center gap-2">
+                  <span class="text-[10px] text-slate-500 w-3">A</span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-800/60 border border-slate-700/50"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-sky-500 seat-selected"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-sky-500 seat-selected"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                </div>
+                <!-- Row B -->
+                <div class="flex items-center justify-center gap-2">
+                  <span class="text-[10px] text-slate-500 w-3">B</span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-indigo-500/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-indigo-500/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-800/60 border border-slate-700/50"></span>
+                </div>
+                <!-- Row C -->
+                <div class="flex items-center justify-center gap-2">
+                  <span class="text-[10px] text-slate-500 w-3">C</span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-800/60 border border-slate-700/50"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-slate-700/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-indigo-500/80"></span>
+                  <span class="w-6 h-5 rounded-t-md bg-indigo-500/80"></span>
+                </div>
+              </div>
+
+              <!-- Legend -->
+              <div class="flex items-center justify-center gap-4 mt-5 text-[11px] text-slate-400">
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700"></span> Available</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500"></span> Selected</span>
+                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span> Booked</span>
+              </div>
+
+              <!-- Mini Summary Pill -->
+              <div class="mt-6 rounded-xl bg-slate-950/70 border border-slate-800 px-4 py-3 flex items-center justify-between text-xs">
+                <div>
+                  <p class="text-slate-400">Seats A4, A5 + Combo</p>
+                  <p class="text-white font-semibold mt-0.5">Transparent Summary</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-bold">Ready</span>
+              </div>
+            </div>
+
+            <!-- Right Project Details -->
+            <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+              <span class="inline-flex w-fit items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-300 bg-indigo-500/10 border border-indigo-400/25 px-3 py-1 rounded-full mb-4">
+                <i class="bi bi-mortarboard-fill"></i> Academic Web Application
+              </span>
+
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                Movie Ticket Booking Management System
+              </h3>
+
+              <p class="mt-3 text-slate-300 leading-relaxed">
+                A complete web-based ticketing platform designed to modernize cinema reservations, streamline daily operations, and deliver a smooth customer checkout experience.
+              </p>
+
+              <ul class="mt-6 space-y-3.5 text-slate-300 text-sm sm:text-base">
+                <li class="flex items-start gap-3">
+                  <i class="bi bi-check-circle-fill text-sky-400 mt-1 shrink-0"></i>
+                  <span>Developed a web-based application enabling <strong class="text-white">24/7 remote ticket booking</strong>, schedule browsing, and <strong class="text-white">real-time seat selection</strong>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="bi bi-check-circle-fill text-sky-400 mt-1 shrink-0"></i>
+                  <span>Automated the traditional ticketing pipeline to <strong class="text-white">streamline operations</strong> and reduce physical counter staffing requirements.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <i class="bi bi-check-circle-fill text-sky-400 mt-1 shrink-0"></i>
+                  <span>Implemented core features including <strong class="text-white">dynamic cart management</strong> for combo items, seat allocation, and transparent pricing summaries.</span>
+                </li>
+              </ul>
+
+              <!-- Tech Tags -->
+              <div class="mt-7 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-semibold text-orange-300">HTML5</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-semibold text-blue-300">CSS3</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-semibold text-cyan-300">Tailwind CSS</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-semibold text-violet-300">Bootstrap</span>
+                <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs font-semibold text-sky-300">Python</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CERTIFICATIONS TIMELINE SECTION
+         ========================================== -->
+    <section id="certifications" class="py-20 sm:py-24 bg-surface/35 border-y border-slate-800/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 mb-3">
+            <i class="bi bi-award"></i> Credentials
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Certifications</h2>
+          <p class="mt-3 text-slate-400">Continuous skill development through structured training programs.</p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="relative border-l-2 border-slate-800 ml-3 sm:ml-6 space-y-8">
+          <!-- Cert 1 (Newest) -->
+          <div class="reveal relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-midnight shadow-lg shadow-sky-400/50"></span>
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-300 bg-orange-500/10 border border-orange-400/25 px-2.5 py-1 rounded-full mb-2.5">
+                  <i class="bi bi-filetype-html"></i> Web Development
+                </span>
+                <h3 class="text-lg sm:text-xl font-bold text-white">Certificate of Completion — HTML Training</h3>
+                <p class="text-sm text-slate-400 mt-1">Issued by <span class="text-slate-200 font-medium">EduPyramids</span></p>
+              </div>
+              <div class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm font-semibold text-sky-300">
+                <i class="bi bi-calendar3"></i> 1 Aug 2025
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="reveal relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-midnight shadow-lg shadow-indigo-400/50"></span>
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 bg-sky-500/10 border border-sky-400/25 px-2.5 py-1 rounded-full mb-2.5">
+                  <i class="bi bi-filetype-py"></i> Programming
+                </span>
+                <h3 class="text-lg sm:text-xl font-bold text-white">Certificate of Completion — Python Training</h3>
+                <p class="text-sm text-slate-400 mt-1">Issued by <span class="text-slate-200 font-medium">EduPyramids</span></p>
+              </div>
+              <div class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm font-semibold text-indigo-300">
+                <i class="bi bi-calendar3"></i> 5 Feb 2025
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="reveal relative pl-8 sm:pl-10">
+            <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-purple-400 ring-4 ring-midnight shadow-lg shadow-purple-400/50"></span>
+            <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-300 bg-purple-500/10 border border-purple-400/25 px-2.5 py-1 rounded-full mb-2.5">
+                  <i class="bi bi-phone"></i> Mobile Development
+                </span>
+                <h3 class="text-lg sm:text-xl font-bold text-white">Mobile Application Development using Kotlin</h3>
+                <p class="text-sm text-slate-400 mt-1">Hands-on workshop &amp; certification</p>
+              </div>
+              <div class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-sm font-semibold text-purple-300">
+                <i class="bi bi-calendar3"></i> 3 May 2024
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         EDUCATION SECTION
+         ========================================== -->
+    <section id="education" class="py-20 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 mb-3">
+            <i class="bi bi-mortarboard"></i> Academic Background
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Education</h2>
+        </div>
+
+        <div class="reveal glass-card rounded-3xl p-6 sm:p-10 flex flex-col md:flex-row items-center gap-8 justify-between">
+          <div class="space-y-3 text-center md:text-left">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+              <i class="bi bi-calendar-range"></i> 2023 – 2026
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Bachelor of Computer Applications (BCA)</h3>
+            <p class="text-base sm:text-lg text-slate-200 font-medium">
+              Sri Sankara Arts and Science College (Enathur), Kanchipuram
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2 text-sm text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <i class="bi bi-bank text-indigo-400"></i> Affiliated to Madras University
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i class="bi bi-geo-alt text-sky-400"></i> Kanchipuram, Tamil Nadu
+              </span>
+            </div>
+          </div>
+
+          <!-- Animated Score Ring -->
+          <div class="shrink-0">
+            <div class="w-32 h-32 rounded-full p-2.5 score-ring shadow-xl shadow-indigo-500/20">
+              <div class="w-full h-full rounded-full bg-surface flex flex-col items-center justify-center">
+                <span class="text-2xl font-extrabold text-white">72%</span>
+                <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Score</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+         ========================================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-surface/35 border-t border-slate-800/60">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-sky-400 mb-3">
+            <i class="bi bi-send"></i> Get In Touch
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Let's Work Together</h2>
+          <p class="mt-3 text-slate-400">I'm actively seeking entry-level software &amp; web developer opportunities. Feel free to reach out!</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Direct Contact Info -->
+          <div class="reveal lg:col-span-5 space-y-4">
+            <a href="mailto:nandhashalini2006@gmail.com" class="glass-card rounded-2xl p-5 flex items-center gap-4 group">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl group-hover:scale-110 transition-transform">
+                <i class="bi bi-envelope-at"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email</p>
+                <p class="text-white font-semibold truncate group-hover:text-sky-300 transition-colors">nandhashalini2006@gmail.com</p>
+              </div>
+            </a>
+
+            <a href="tel:7010725378" class="glass-card rounded-2xl p-5 flex items-center gap-4 group">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-400 text-xl group-hover:scale-110 transition-transform">
+                <i class="bi bi-telephone"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Phone</p>
+                <p class="text-white font-semibold group-hover:text-indigo-300 transition-colors">+91 7010725378</p>
+              </div>
+            </a>
+
+            <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 text-xl">
+                <i class="bi bi-geo-alt"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Location</p>
+                <p class="text-white font-semibold">Kanchipuram, Tamil Nadu</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pure HTML Mailto Contact Form -->
+          <div class="reveal lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+            <h3 class="text-xl font-bold text-white mb-5">Send a Quick Message</h3>
+            <form action="mailto:nandhashalini2006@gmail.com" method="post" enctype="text/plain" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="Name"
+                    required
+                    placeholder="Recruiter Name"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 transition-all"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Your Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="Email"
+                    required
+                    placeholder="you@company.com"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="Subject"
+                  required
+                  placeholder="Job Opportunity / Interview Invitation"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Message</label>
+                <textarea
+                  id="message"
+                  name="Message"
+                  rows="4"
+                  required
+                  placeholder="Hi Nandhagopal, we'd love to connect regarding..."
+                  class="w-full px-4 py-3 rounded-xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 transition-all resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold shadow-lg shadow-sky-500/25 hover:shadow-sky-400/40 hover:-translate-y-0.5 transition-all"
+              >
+                <i class="bi bi-send-fill"></i>
+                <span>Send Message</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-midnight py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <p>© 2026 <span class="text-white font-semibold">Nandhagopal S</span>. Built with HTML, CSS, Tailwind CSS &amp; Bootstrap Icons.</p>
+      <div class="flex items-center gap-5">
+        <a href="#home" class="hover:text-sky-400 transition-colors">Back to top <i class="bi bi-arrow-up"></i></a>
+        <a href="resume.html" class="hover:text-sky-400 transition-colors">Resume</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

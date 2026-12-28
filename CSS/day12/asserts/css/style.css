@@ -9,9 +9,10 @@ body{
 }
 
 .parent1{
-    background-color: aquamarine;
+    background-color: rgb(0, 107, 71);
     margin: 10;
-    padding: 20;
+    padding: 30;
+    gap: 10px;
     width: 100px;
     height: 100px;
     display: flex;
@@ -19,11 +20,14 @@ body{
     align-items: center;
 }
 
+
+
 @media(max-width:1024px){
     .parent1{
         background-color:green;
         padding: 20px;
         color: black;
+        gap: 10px;
 
     }
 }
@@ -34,6 +38,7 @@ body{
         background-color:grey;
         padding: 10px;
         color: blue;
+        gap: 10px;
 
     }
 }
@@ -45,6 +50,7 @@ body{
         background-color: orange;
         padding: 20px;
         color: red;
+         gap: 10px;
 
     }
 }

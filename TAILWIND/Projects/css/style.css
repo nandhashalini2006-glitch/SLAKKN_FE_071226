@@ -1,0 +1,379 @@
+/* =========================================================
+   Nandhagopal S — Portfolio Custom Styles & Animations
+   Built with Pure CSS + Tailwind CSS + Bootstrap Icons
+   ========================================================= */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #060913;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #38bdf8, #6366f1);
+  border-radius: 9999px;
+}
+
+/* Animated Background Grid */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Ambient Floating Orbs */
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -32px, 0) scale(1.08);
+  }
+}
+
+@keyframes floatOrbReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-28px, 26px, 0) scale(0.95);
+  }
+}
+
+.orb-1 {
+  animation: floatOrb 12s ease-in-out infinite;
+}
+
+.orb-2 {
+  animation: floatOrbReverse 15s ease-in-out infinite;
+}
+
+.orb-3 {
+  animation: floatOrb 18s ease-in-out infinite;
+}
+
+/* Gradient Shimmer Text */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc, #38bdf8);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShift 6s linear infinite;
+}
+
+/* Hero Entrance Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-1 {
+  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-2 {
+  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.animate-hero-3 {
+  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.animate-hero-4 {
+  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.animate-hero-photo {
+  animation: fadeInScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+/* Rotating Conic Glow Ring Around Profile Photo */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.profile-ring {
+  background: conic-gradient(from 0deg, #38bdf8, #6366f1, #c084fc, #22d3ee, #38bdf8);
+  animation: spinSlow 8s linear infinite;
+}
+
+/* Floating Badges Around Portrait */
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.float-badge-1 {
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+.float-badge-2 {
+  animation: floatBadge 4.6s ease-in-out 0.6s infinite;
+}
+
+.float-badge-3 {
+  animation: floatBadge 5.2s ease-in-out 1.1s infinite;
+}
+
+/* Pure CSS Typewriter Effect */
+@keyframes typing {
+  0%, 15% {
+    width: 0;
+  }
+  45%, 80% {
+    width: 100%;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes blinkCursor {
+  0%, 100% {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #38bdf8;
+  }
+}
+
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #38bdf8;
+  width: 0;
+  animation:
+    typing 5.5s steps(30, end) infinite,
+    blinkCursor 0.75s step-end infinite;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.45));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 20px 40px -15px rgba(56, 189, 248, 0.2);
+}
+
+/* Animated Skill Progress Bar */
+@keyframes fillBar {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--target-width, 80%);
+  }
+}
+
+.skill-bar-fill {
+  width: var(--target-width, 80%);
+  background: linear-gradient(90deg, #38bdf8, #6366f1, #a855f7);
+  background-size: 200% auto;
+  animation: fillBar 1.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+             gradientShift 5s linear infinite;
+}
+
+/* Infinite Tech Marquee Ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Mini Theater Seat Pulse Animation (Project Preview) */
+@keyframes seatPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 12px 2px rgba(56, 189, 248, 0.85);
+  }
+}
+
+.seat-selected {
+  animation: seatPulse 2.2s ease-in-out infinite;
+}
+
+/* Pure CSS Mobile Navigation Menu (Checkbox Peer Hack) */
+#mobile-menu-toggle:checked ~ .mobile-nav-panel {
+  max-height: 460px;
+  opacity: 1;
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+}
+
+#mobile-menu-toggle:checked ~ header .icon-open {
+  display: none;
+}
+
+#mobile-menu-toggle:checked ~ header .icon-close {
+  display: inline-flex;
+}
+
+.mobile-nav-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease,
+              padding 0.3s ease;
+}
+
+/* Modern Scroll-Driven Reveal (Graceful Fallback for Older Browsers) */
+@supports (animation-timeline: view()) {
+  @keyframes scrollReveal {
+    from {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .reveal {
+    animation: scrollReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+/* Animated Button Shine Effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.btn-shine:hover::after {
+  left: 140%;
+}
+
+/* Circular Percentage Ring for BCA 72% */
+.score-ring {
+  background: conic-gradient(#38bdf8 0deg, #6366f1 180deg, #a855f7 259.2deg, rgba(148, 163, 184, 0.16) 259.2deg);
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print-friendly Styling (Used on resume.html) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+  .print-text-dark {
+    color: #0f172a !important;
+  }
+  .print-text-muted {
+    color: #334155 !important;
+  }
+}
